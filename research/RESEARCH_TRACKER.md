@@ -15,24 +15,24 @@ Last Updated: 2026-12-14
 | PostgreSQL | 25-28: Scalability, Replication, HA, Backup | Validated | `walsender.c`, `walreceiver.c`, `logical/decode.c`, `reorderbuffer.c` | `ReorderBuffer`, `StartupXLOG` | PG replication docs | Streaming physical & logical decoding, `pg_basebackup`, Patroni external | None | Sec 25-28 |
 | PostgreSQL | 29-33: OLTP/OLAP, Opts, Extensibility, Sec, Obs | Validated | `htup_details.h`, `auth.c`, `llvmjit_expr.c` | `TableAmRoutine`, `IndexAmRoutine`, `pg_stat_activity` | PG 19 release notes | OLTP strength vs OLAP row overhead, hooks, RLS, `pg_stat_*` | None | Sec 29-33 |
 | PostgreSQL | 34-40: History Decisions, Trade-offs, Conclusion | Validated | All above | All above | Stonebraker 1986, PG 19 notes | Process-per-conn, in-heap MVCC bloat, 32-bit XID wraparound | None | Sec 34-40 |
-| DuckDB | 1-3: History & Philosophy | Not Started | | | | | | |
-| DuckDB | 4-6: Repo, System & Thread Arch | Not Started | | | | | | |
-| DuckDB | 7-8: Embedded API, Client-Server & Protocol | Not Started | | | | | | |
-| DuckDB | 9-12: Query Pipeline, Parser, Optimizer, Executor | Not Started | | | | | | |
-| DuckDB | 13-15: Storage, Columnar Layout, Indexing | Not Started | | | | | | |
-| DuckDB | 16-20: Txn, MVCC, Locking, WAL, Recovery | Not Started | | | | | | |
-| DuckDB | 21-24: Memory, Buffers, Parallelism, CPU/SIMD | Not Started | | | | | | |
-| DuckDB | 25-28: Scalability, Replication, HA, Backup | Not Started | | | | | | |
-| DuckDB | 29-33: OLTP/OLAP, Opts, Extensibility, Sec, Obs | Not Started | | | | | | |
-| DuckDB | 34-40: History Decisions, Trade-offs, Conclusion | Not Started | | | | | | |
-| MySQL | 1-3: History & Philosophy | Not Started | | | | | | |
-| MySQL | 4-6: Repo, System & Thread Arch | Not Started | | | | | | |
-| MySQL | 7-8: Network, Auth & Protocol | Not Started | | | | | | |
-| MySQL | 9-12: Query Pipeline, Parser, Optimizer, Executor | Not Started | | | | | | |
-| MySQL | 13-15: Storage, InnoDB Layout, Indexing | Not Started | | | | | | |
-| MySQL | 16-20: Txn, MVCC, Locking, Redo/Undo, Recovery | Not Started | | | | | | |
-| MySQL | 21-24: Memory, Buffer Pool, Parallelism, CPU | Not Started | | | | | | |
-| MySQL | 25-28: Scalability, Replication, HA, Backup | Not Started | | | | | | |
-| MySQL | 29-33: OLTP/OLAP, Opts, Extensibility, Sec, Obs | Not Started | | | | | | |
-| MySQL | 34-40: History Decisions, Trade-offs, Conclusion | Not Started | | | | | | |
+| DuckDB | 1-3: History & Philosophy | Validated | `database.cpp`, `CMakeLists.txt` | `DuckDB::DuckDB`, `DatabaseInstance` | SIGMOD 2019 paper, duckdb.org | Zero-dep embedded OLAP, MonetDBLite lessons, 2.0 LTS | None | Sec 1-3 |
+| DuckDB | 4-6: Repo, System & Thread Arch | Validated | `database.cpp`, `task_scheduler.cpp`, `thread_context.cpp` | `InitializeInstance`, `TaskScheduler::ExecuteForever` | DuckDB docs | In-process `DatabaseInstance`, worker thread pool | None | Sec 4-6 |
+| DuckDB | 7-8: Embedded API, Client-Server & Protocol | Validated | `client_context.cpp`, `db_instance_cache.cpp`, `src/main/capi/` | `ClientContext::SubmitStatement`, `RemoteExecute` | DuckDB 2.0 blog | Zero-copy Arrow/C API, `DBInstanceCache`, 2.0 `CONNECT` & `Quack` | None | Sec 7-8 |
+| DuckDB | 9-12: Query Pipeline, Parser, Optimizer, Executor | Validated | `client_context.cpp`, `optimizer.cpp`, `dphyp_enumerator.cpp`, `pipeline_executor.cpp` | `RunStatementInternal`, `DPHypEnumerator`, `ExecutePushInternal` | DuckDB blog, TUM DPHyp | `libpg_query`, DPHyp, push-based 2048-row `DataChunk`s | None | Sec 9-12 |
+| DuckDB | 13-15: Storage, Columnar Layout, Indexing | Validated | `storage_info.hpp`, `row_group.cpp`, `compression/`, `art.cpp` | `DEFAULT_ROW_GROUP_SIZE`, `ART` | DuckDB storage docs | 122,880-row `RowGroup`s, Zone Maps, ALP/FSST, ART index | None | Sec 13-15 |
+| DuckDB | 16-20: Txn, MVCC, Locking, WAL, Recovery | Validated | `duck_transaction_manager.cpp`, `undo_buffer.cpp`, `write_ahead_log.cpp`, `wal_replay.cpp` | `StartTransaction`, `CommitTransaction`, `WALReplay` | HyPer MVCC paper | Optimistic MVCC, `UpdateSegment`, no row lock table, dual-header CP | None | Sec 16-20 |
+| DuckDB | 21-24: Memory, Buffers, Parallelism, CPU/SIMD | Validated | `standard_buffer_manager.cpp`, `temporary_file_manager.cpp`, `task_scheduler.cpp`, `vector_size.hpp` | `STANDARD_VECTOR_SIZE`, `ArenaAllocator` | Leis 2014 morsels | Unified `memory_limit` + disk spill, morsel-driven, `SelectionVector` | None | Sec 21-24 |
+| DuckDB | 25-28: Scalability, Replication, HA, Backup | Validated | `client_context.cpp`, `checkpoint_manager.cpp` | `CheckpointManager` | DuckDB 2.0 / MotherDuck | Single-node vertical scale, Parquet/DuckLake export, no native HA | None | Sec 25-28 |
+| DuckDB | 29-33: OLTP/OLAP, Opts, Extensibility, Sec, Obs | Validated | `extension_manager.cpp`, `query_profiler.cpp` | `QueryProfiler`, `SecretManager` | DuckDB docs | OLAP dominance vs OLTP conflict aborts, signed extensions | None | Sec 29-33 |
+| DuckDB | 34-40: History Decisions, Trade-offs, Conclusion | Validated | All above | All above | SIGMOD 2019, 2.0 LTS | Pull->Push rewrite, single-writer->Quack, complete mental model | None | Sec 34-40 |
+| MySQL | 1-3: History & Philosophy | Validated | `mysqld.cc`, `handler.h` | `mysqld_main`, `handlerton`, `handler` | MySQL 8.4/9.7 docs | Thread-per-conn, pluggable storage engine API, InnoDB | None | Sec 1-3 |
+| MySQL | 4-6: Repo, System & Thread Arch | Validated | `mysqld.cc`, `sql_parse.cc`, `ha_innodb.cc` | `do_command`, `dispatch_command`, `ha_innobase` | MySQL docs | Single `mysqld` process, `THD` per conn, InnoDB bg threads | None | Sec 4-6 |
+| MySQL | 7-8: Network, Auth & Protocol | Validated | `sql_parse.cc`, `net_serv.cc` | `do_command`, `acl_authenticate` | MySQL protocol docs | Classic + X Protocol, `caching_sha2_password` | None | Sec 7-8 |
+| MySQL | 9-12: Query Pipeline, Parser, Optimizer, Executor | Validated | `sql_parse.cc`, `sql_union.cc`, `join_optimizer.h` | `CreateIteratorFromAccessPath`, `ExecuteIteratorQuery`, `FindBestQueryPlan` | Oracle Hypergraph blog | Dual optimizer (Left-deep + `DPHyp` Hypergraph), `RowIterator` | None | Sec 9-12 |
+| MySQL | 13-15: Storage, InnoDB Layout, Indexing | Validated | `btr0cur.cc`, `univ.i` | `btr_cur_search_to_nth_level`, `UNIV_PAGE_SIZE_DEF` | InnoDB docs | 16 KiB clustered PK B+Tree, secondary PK double-lookup | None | Sec 13-15 |
+| MySQL | 16-20: Txn, MVCC, Locking, Redo/Undo, Recovery | Validated | `trx0trx.cc`, `read0types.h`, `lock0lock.cc`, `log0write.cc`, `binlog.cc` | `trx_commit_low`, `ReadView`, `lock_rec_lock`, `log_write_up_to`, `ordered_commit` | InnoDB / Alibaba blogs | Undo-log MVCC, Next-Key/Gap locks, Doublewrite, Binlog 2PC | None | Sec 16-20 |
+| MySQL | 21-24: Memory, Buffer Pool, Parallelism, CPU | Validated | `buf0buf.cc`, `log0write.cc` | `buf_page_get_gen`, `MEM_ROOT` | MySQL 8.4 tuning docs | Midpoint LRU Buffer Pool, single-threaded `SELECT`, `O_DIRECT` | None | Sec 21-24 |
+| MySQL | 25-28: Scalability, Replication, HA, Backup | Validated | `binlog.cc`, `plugin/group_replication/`, `storage/innobase/clone/` | `MYSQL_BIN_LOG::ordered_commit` | MySQL Cluster docs | GTID `ROW` binlog, Paxos Group Replication, Clone plugin | None | Sec 25-28 |
+| MySQL | 29-33: OLTP/OLAP, Opts, Extensibility, Sec, Obs | Validated | `sql/join_optimizer/`, `storage/perfschema/` | `explain_access_path` | MySQL 8.4/9.7 docs | OLTP strength, `performance_schema`, Group Commit | None | Sec 29-33 |
+| MySQL | 34-40: History Decisions, Trade-offs, Conclusion | Validated | All above | All above | MySQL release notes | Server/engine split, clustered B+Tree, Binlog-Redo 2PC | None | Sec 34-40 |
 | Comparative | Cross-Database Synthesis | Not Started | | | | | | |
