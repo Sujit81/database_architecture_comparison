@@ -35,4 +35,4 @@ Last Updated: 2026-12-14
 | MySQL | 25-28: Scalability, Replication, HA, Backup | Validated | `binlog.cc`, `plugin/group_replication/`, `storage/innobase/clone/` | `MYSQL_BIN_LOG::ordered_commit` | MySQL Cluster docs | GTID `ROW` binlog, Paxos Group Replication, Clone plugin | None | Sec 25-28 |
 | MySQL | 29-33: OLTP/OLAP, Opts, Extensibility, Sec, Obs | Validated | `sql/join_optimizer/`, `storage/perfschema/` | `explain_access_path` | MySQL 8.4/9.7 docs | OLTP strength, `performance_schema`, Group Commit | None | Sec 29-33 |
 | MySQL | 34-40: History Decisions, Trade-offs, Conclusion | Validated | All above | All above | MySQL release notes | Server/engine split, clustered B+Tree, Binlog-Redo 2PC | None | Sec 34-40 |
-| Comparative | Cross-Database Synthesis | Not Started | | | | | | |
+| Comparative | Cross-Database Synthesis | Validated | All 3 repos | All core symbols | All above | 35-dimension architectural synthesis & trade-off analysis | None | All sections |
